@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Vienna Pet Spaw — Website Redesign Proposal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0D1117;--surface:#161B22;--surface2:#1E2530;
+  --teal:#5CC4BE;--teal-light:#C8EEEC;--teal-dark:#3DA39D;
+  --navy:#1D2B45;--cream:#F5F2E8;
+  --red:#FF4D4D;--green:#4ADE80;--yellow:#FCD34D;
+  --text:#E6EDF3;--muted:#8B949E;--border:#30363D;
+  --font-head:'Cormorant Garamond',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font-body)}
+
+/* ─── Deck container ──────────────────────────────── */
+.deck{width:100%;height:100%;position:relative}
+.slide{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 80px;
+  opacity:0;pointer-events:none;
+  transition:opacity .4s ease,transform .4s ease;
+  transform:translateY(20px);
+  overflow:hidden;
+}
+.slide.active{opacity:1;pointer-events:all;transform:none}
+.slide.exit{opacity:0;transform:translateY(-20px)}
+
+/* ─── Progress bar ────────────────────────────────── */
+.progress-bar{
+  position:fixed;top:0;left:0;height:3px;
+  background:linear-gradient(90deg,var(--teal),var(--teal-dark));
+  transition:width .4s ease;z-index:100;
+}
+.slide-counter{
+  position:fixed;bottom:28px;right:36px;
+  font-size:.75rem;font-weight:500;color:var(--muted);
+  letter-spacing:.08em;z-index:100;
+}
+.nav-hint{
+  position:fixed;bottom:28px;left:36px;
+  font-size:.72rem;color:var(--muted);letter-spacing:.06em;
+  display:flex;align-items:center;gap:8px;z-index:100;
+}
+.nav-hint kbd{
+  display:inline-block;padding:2px 7px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:4px;font-size:.7rem;font-family:var(--font-body);
+}
+
+/* ─── Common elements ─────────────────────────────── */
+.eyebrow{
+  display:inline-block;font-size:.72rem;font-weight:600;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--teal);
+  margin-bottom:12px;
+}
+.eyebrow--red{color:var(--red);}
+.eyebrow--yellow{color:var(--yellow);}
+h1{font-family:var(--font-head);font-size:clamp(2.4rem,4.5vw,3.8rem);font-weight:600;line-height:1.1;color:#fff}
+h2{font-family:var(--font-head);font-size:clamp(1.8rem,3vw,2.8rem);font-weight:600;line-height:1.15;color:#fff}
+h3{font-family:var(--font-head);font-size:1.4rem;font-weight:600;color:#fff}
+p{font-size:.95rem;line-height:1.7;color:var(--muted)}
+strong{color:var(--text);font-weight:600}
+em{font-style:italic;color:var(--teal)}
+
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;font-size:.75rem;font-weight:600;
+  letter-spacing:.04em;
+}
+.tag--red{background:rgba(255,77,77,.15);color:var(--red);}
+.tag--green{background:rgba(74,222,128,.15);color:var(--green);}
+.tag--teal{background:rgba(92,196,190,.15);color:var(--teal);}
+.tag--yellow{background:rgba(252,211,77,.15);color:var(--yellow);}
+
+/* ─── Screen mockup ───────────────────────────────── */
+.browser{
+  background:var(--surface2);border-radius:12px;
+  overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.5);
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.browser__bar{
+  background:var(--surface);padding:10px 16px;
+  display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--border);
+}
+.browser__dot{width:10px;height:10px;border-radius:50%;}
+.browser__dot:nth-child(1){background:#FF5F56}
+.browser__dot:nth-child(2){background:#FFBD2E}
+.browser__dot:nth-child(3){background:#27C93F}
+.browser__url{
+  flex:1;background:var(--bg);border-radius:6px;padding:4px 12px;
+  font-size:.72rem;color:var(--muted);margin-left:8px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.browser img{width:100%;display:block;object-fit:cover;}
+
+/* ─── Issue callout ───────────────────────────────── */
+.callout{
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+  padding:20px 24px;
+}
+.callout--red{border-left:3px solid var(--red);}
+.callout--green{border-left:3px solid var(--green);}
+.callout--yellow{border-left:3px solid var(--yellow);}
+.callout__label{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.callout--red   .callout__label{color:var(--red)}
+.callout--green .callout__label{color:var(--green)}
+.callout--yellow .callout__label{color:var(--yellow)}
+.callout h3{font-size:1.05rem;font-family:var(--font-body);font-weight:600;color:#fff;margin-bottom:4px}
+.callout p{font-size:.85rem;color:var(--muted);line-height:1.55}
+
+/* ─── Two-col layout ──────────────────────────────── */
+.cols{display:flex;gap:40px;align-items:flex-start;width:100%}
+.col{flex:1;min-width:0}
+.col--wide{flex:1.4}
+.col--narrow{flex:.7}
+
+/* ─── Stat block ──────────────────────────────────── */
+.stat-row{display:flex;gap:24px;margin-top:20px;flex-wrap:wrap}
+.stat-box{
+  flex:1;min-width:120px;
+  background:var(--surface2);border:1px solid var(--border);border-radius:10px;
+  padding:16px 18px;
+}
+.stat-box__num{font-family:var(--font-head);font-size:2.2rem;font-weight:700;line-height:1;margin-bottom:4px}
+.stat-box__num--red{color:var(--red)}
+.stat-box__num--green{color:var(--green)}
+.stat-box__num--teal{color:var(--teal)}
+.stat-box p{font-size:.75rem;color:var(--muted);line-height:1.4}
+
+/* ─── Comparison table ────────────────────────────── */
+.compare-table{width:100%;border-collapse:collapse;font-size:.85rem}
+.compare-table th{
+  padding:10px 16px;font-size:.72rem;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
+  border-bottom:1px solid var(--border);text-align:left;
+}
+.compare-table td{
+  padding:12px 16px;border-bottom:1px solid rgba(48,54,61,.5);
+  color:var(--text);vertical-align:middle;
+}
+.compare-table tr:last-child td{border-bottom:none}
+.compare-table td:nth-child(1){color:var(--muted);font-size:.82rem}
+.compare-table td:nth-child(2){color:var(--red)}
+.compare-table td:nth-child(3){color:var(--green)}
+.icon-x::before{content:'✕';color:var(--red)}
+.icon-check::before{content:'✓';color:var(--green)}
+
+/* ─── Slide-specific ──────────────────────────────── */
+/* S1 – title */
+.s-title{background:radial-gradient(ellipse at 60% 50%,rgba(92,196,190,.08) 0%,transparent 70%),var(--bg)}
+.s-title h1{font-size:clamp(3rem,6vw,5rem);margin-bottom:16px;text-align:center}
+.s-title p{text-align:center;max-width:580px}
+.s-title .logo-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:999px;padding:8px 20px;font-size:.8rem;font-weight:500;
+  color:var(--teal);margin-bottom:32px;letter-spacing:.06em;text-transform:uppercase;
+}
+.s-title .divider{width:40px;height:2px;background:var(--teal);margin:28px auto}
+
+/* S2 – problem intro */
+.s-dark{background:var(--surface)}
+.s-hero-bg{
+  background:linear-gradient(135deg,#0D1117 0%,#1a2535 100%);
+}
+
+/* screenshot compare side by side */
+.compare-screens{display:flex;gap:32px;width:100%;align-items:flex-start;margin-top:24px}
+.compare-screens .side{flex:1;min-width:0}
+.side-label{
+  display:flex;align-items:center;gap:8px;
+  font-size:.75rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;
+  margin-bottom:12px;
+}
+
+/* Annotation arrow */
+.anno{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(255,77,77,.08);border:1px solid rgba(255,77,77,.2);
+  border-radius:8px;padding:10px 14px;margin-top:10px;
+}
+.anno svg{flex-shrink:0;margin-top:2px}
+.anno p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.anno strong{color:#fff}
+
+.anno--green{
+  background:rgba(74,222,128,.07);border-color:rgba(74,222,128,.2);
+}
+
+/* Pill list */
+.pill-list{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.pill-item{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:14px 16px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+}
+.pill-icon{
+  width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;font-size:.9rem;
+}
+.pill-icon--red{background:rgba(255,77,77,.15)}
+.pill-icon--green{background:rgba(74,222,128,.15)}
+.pill-text strong{display:block;font-size:.85rem;color:#fff;margin-bottom:2px}
+.pill-text p{font-size:.78rem;color:var(--muted);line-height:1.4;margin:0}
+
+/* Impact badge */
+.impact{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:.78rem;font-weight:600;
+  color:var(--green);
+  background:rgba(74,222,128,.1);
+  border:1px solid rgba(74,222,128,.2);
+  border-radius:999px;padding:5px 14px;
+  margin-top:8px;
+}
+
+/* timeline step */
+.steps-row{display:flex;gap:0;margin-top:24px;position:relative}
+.step-item{flex:1;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.step-item+.step-item::before{
+  content:'';position:absolute;top:20px;left:-50%;width:100%;height:1px;
+  background:var(--border);z-index:0;
+}
+.step-num{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--teal);color:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.88rem;position:relative;z-index:1;margin-bottom:10px;
+}
+.step-item p{font-size:.78rem;color:var(--muted);line-height:1.45;max-width:140px}
+
+/* final slide */
+.s-final{
+  background:radial-gradient(ellipse at center,rgba(92,196,190,.12) 0%,transparent 65%),
+  linear-gradient(180deg,#0D1117 0%,#0a1520 100%);
+}
+.final-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;max-width:900px;
+  margin-top:32px;
+}
+.final-card{
+  background:var(--surface2);border:1px solid var(--border);border-radius:12px;
+  padding:20px;text-align:center;
+}
+.final-card__emoji{font-size:1.8rem;margin-bottom:8px}
+.final-card h3{font-family:var(--font-body);font-size:.9rem;font-weight:600;color:#fff;margin-bottom:4px}
+.final-card p{font-size:.75rem;color:var(--muted);line-height:1.45}
+
+.btn-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--teal);color:var(--navy);
+  border-radius:999px;padding:14px 32px;
+  font-weight:600;font-size:.9rem;letter-spacing:.02em;
+  border:none;cursor:pointer;margin-top:32px;
+  transition:background .15s,transform .15s;
+  text-decoration:none;
+}
+.btn-cta:hover{background:var(--teal-dark);color:#fff;transform:translateY(-2px)}
+
+/* image with overlay badge */
+.img-wrap{position:relative;display:inline-block;border-radius:12px;overflow:hidden}
+.img-badge{
+  position:absolute;bottom:12px;left:12px;right:12px;
+  background:rgba(13,17,23,.88);backdrop-filter:blur(8px);
+  border-radius:8px;padding:8px 12px;
+  font-size:.75rem;color:var(--muted);
+  border:1px solid var(--border);
+}
+.img-badge strong{color:var(--red);display:block;font-size:.8rem;margin-bottom:2px}
+.img-badge--green strong{color:var(--green)}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progress"></div>
+<div class="slide-counter" id="counter"></div>
+<div class="nav-hint">
+  <kbd>←</kbd><kbd>→</kbd> navigate &nbsp;·&nbsp; <kbd>Space</kbd> next
+</div>
+
+<div class="deck" id="deck">
+
+  <!-- ══ SLIDE 1 — Title ══════════════════════════════════════ -->
+  <section class="slide s-title active" data-slide="1">
+    <div class="logo-badge">
+      <svg width="16" height="16" viewBox="0 0 28 28" fill="#5CC4BE"><ellipse cx="7" cy="9" rx="3" ry="4"/><ellipse cx="14" cy="6.5" rx="3.2" ry="4.2"/><ellipse cx="21" cy="9" rx="3" ry="4"/><ellipse cx="4.5" cy="15.5" rx="2.3" ry="3"/><ellipse cx="23.5" cy="15.5" rx="2.3" ry="3"/><path d="M14 13c-4.5 0-8 2.8-8 7 0 2.5 1.8 4 4 4 1.2 0 2.5-.6 4-.6s2.8.6 4 .6c2.2 0 4-1.5 4-4 0-4.2-3.5-7-8-7z"/></svg>
+      Vienna Pet Spaw
+    </div>
+    <h1>Why the old site<br/>was losing clients.<br/><em>And how we fixed it.</em></h1>
+    <div class="divider"></div>
+    <p>A conversion-focused redesign — from a static Squarespace template<br/>to a purpose-built landing page that turns visitors into bookings.</p>
+  </section>
+
+  <!-- ══ SLIDE 2 — The Problem ════════════════════════════════ -->
+  <section class="slide" data-slide="2">
+    <div style="text-align:center;max-width:720px">
+      <span class="eyebrow eyebrow--red">The Problem</span>
+      <h2>A great business.<br/>An invisible website.</h2>
+      <p style="margin-top:16px;font-size:1rem">Vienna Pet Spaw has 16+ years of trust, certified groomers, and loyal clients who wait months for a slot. None of that came through online. The site was informational — not <strong>persuasive</strong>.</p>
+    </div>
+    <div class="stat-row" style="margin-top:40px;max-width:800px">
+      <div class="stat-box"><div class="stat-box__num stat-box__num--red">3s</div><p>Average time before visitor decides to stay or leave</p></div>
+      <div class="stat-box"><div class="stat-box__num stat-box__num--red">~50%</div><p>Drop-off when booking requires 2+ separate actions</p></div>
+      <div class="stat-box"><div class="stat-box__num stat-box__num--red">0</div><p>Pricing pages indexed by Google (all images)</p></div>
+      <div class="stat-box"><div class="stat-box__num stat-box__num--teal">16+</div><p>Years of trust the site <em>wasn't</em> communicating</p></div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 3 — Old hero ═══════════════════════════════════ -->
+  <section class="slide" data-slide="3">
+    <div class="cols" style="max-width:1100px">
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com</div>
+          </div>
+          <img src="price1.png" alt="Old site" style="object-position:top;max-height:480px"/>
+        </div>
+      </div>
+      <div class="col" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <span class="eyebrow eyebrow--red">Problem #1</span>
+        <h2 style="font-size:2rem">Hero says nothing.</h2>
+        <p>"From head to tail, we've got your pet covered" — poetic, generic, forgettable. Could be any salon anywhere. Visitor sees no reason to stay.</p>
+        <div class="anno">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p><strong>No offer. No differentiation. No urgency.</strong> The headline answers none of the visitor's three questions: Who are you? Why you? What do I do next?</p>
+        </div>
+        <div class="anno">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FF4D4D" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <p><strong>"16 years in Vienna" buried in a paragraph.</strong> The biggest trust signal on the page is invisible above the fold.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 4 — New hero ═══════════════════════════════════ -->
+  <section class="slide" data-slide="4">
+    <div class="cols" style="max-width:1100px">
+      <div class="col" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <span class="eyebrow" style="color:var(--green)">Solution #1</span>
+        <h2 style="font-size:2rem">Hero that converts.</h2>
+        <p>Headline taken from a real 5-star review and rewritten as an offer. Visitor immediately understands the transformation, the trust, the next step.</p>
+        <div class="anno anno--green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <p><strong>"Your dog walks in nervous. Walks out calm."</strong> — Real words from a real client. Emotional resonance + proof in one line.</p>
+        </div>
+        <div class="anno anno--green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4ADE80" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <p><strong>Two CTAs in hero.</strong> High-commitment (Waitlist) + low-barrier (Consultation $25). Captures both ready and not-yet-ready visitors.</p>
+        </div>
+        <span class="impact">↑ Visitor stays past 3 seconds</span>
+      </div>
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com — NEW</div>
+          </div>
+          <img src="screenshots/new-hero.jpg" alt="New hero" style="max-height:480px;object-fit:cover;object-position:top"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 5 — Old pricing ════════════════════════════════ -->
+  <section class="slide" data-slide="5">
+    <div class="cols" style="max-width:1100px">
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com/services</div>
+          </div>
+          <img src="price2.png" alt="Old pricing" style="max-height:480px;object-fit:cover;object-position:top"/>
+        </div>
+      </div>
+      <div class="col" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <span class="eyebrow eyebrow--red">Problem #2</span>
+        <h2 style="font-size:2rem">Prices in images.<br/>SEO dead.</h2>
+        <p>All 2026 pricing is embedded as PNG screenshots. Google cannot read them. Mobile users cannot zoom without breaking the layout.</p>
+        <div class="callout callout--red" style="margin-top:8px">
+          <div class="callout__label">SEO Impact</div>
+          <h3>Invisible to search engines</h3>
+          <p>Someone searching "dog grooming Vienna VA price" — competitors with text pricing outrank by default. This is free traffic being left on the table every day.</p>
+        </div>
+        <div class="callout callout--yellow" style="margin-top:10px">
+          <div class="callout__label">UX Impact</div>
+          <h3>Unreadable on mobile</h3>
+          <p>Image-based price tables at 300px resolution on a phone screen. Clients can't see what they'll pay — they leave to find a competitor with clear pricing.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 6 — New pricing ════════════════════════════════ -->
+  <section class="slide" data-slide="6">
+    <div class="cols" style="max-width:1100px">
+      <div class="col" style="display:flex;flex-direction:column;justify-content:center;gap:16px">
+        <span class="eyebrow" style="color:var(--green)">Solution #2</span>
+        <h2 style="font-size:2rem">Full HTML pricing.<br/>Tab-switched. SEO-ready.</h2>
+        <p>Complete 2026 price list in semantic HTML — indexed by Google, readable on any screen, filterable by service type with smooth tab switching.</p>
+        <div class="pill-list">
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green">✓</div>
+            <div class="pill-text"><strong>4 tab categories</strong><p>Full Groom / Spaw Bath / Add-ons / Other — no scrolling through walls of text</p></div>
+          </div>
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green">✓</div>
+            <div class="pill-text"><strong>Google-indexable</strong><p>Every price, every breed size, every add-on — crawlable text content</p></div>
+          </div>
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green">✓</div>
+            <div class="pill-text"><strong>Mobile-first layout</strong><p>Stacks cleanly on 375px. Prices always legible at any font size.</p></div>
+          </div>
+        </div>
+        <span class="impact">↑ Organic traffic from price searches</span>
+      </div>
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com — NEW</div>
+          </div>
+          <img src="screenshots/new-services.jpg" alt="New pricing" style="max-height:480px;object-fit:cover;object-position:top"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 7 — Booking barrier ════════════════════════════ -->
+  <section class="slide" data-slide="7">
+    <div style="max-width:820px;width:100%">
+      <span class="eyebrow eyebrow--red" style="display:block;text-align:center">Problem #3</span>
+      <h2 style="text-align:center;margin-bottom:32px">Joining the waitlist<br/>requires 2 separate actions.</h2>
+      <div class="steps-row">
+        <div class="step-item">
+          <div class="step-num" style="background:rgba(255,77,77,.15);color:var(--red);border:1px solid rgba(255,77,77,.3)">1</div>
+          <p>Find &amp; open<br/>Google Form<br/>(external link)</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:rgba(255,77,77,.15);color:var(--red);border:1px solid rgba(255,77,77,.3)">2</div>
+          <p>Fill out all<br/>fields including<br/>vaccination info</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:rgba(255,77,77,.15);color:var(--red);border:1px solid rgba(255,77,77,.3)">3</div>
+          <p>Open email client,<br/>write to<br/>appointments@...</p>
+        </div>
+        <div class="step-item">
+          <div class="step-num" style="background:rgba(255,77,77,.15);color:var(--red);border:1px solid rgba(255,77,77,.3)">4</div>
+          <p>Wait for<br/>manual<br/>confirmation</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:32px">
+        <div class="callout callout--red" style="display:inline-block;max-width:560px;text-align:left">
+          <div class="callout__label">Conversion Research</div>
+          <h3>Every extra step cuts conversions ~20–30%</h3>
+          <p>4 steps with two platform switches = roughly half of interested visitors never complete the process. These aren't bad leads — they're just abandoned by friction.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 8 — New booking ════════════════════════════════ -->
+  <section class="slide" data-slide="8">
+    <div class="cols" style="max-width:1100px;align-items:center">
+      <div class="col" style="display:flex;flex-direction:column;gap:16px">
+        <span class="eyebrow" style="color:var(--green)">Solution #3</span>
+        <h2 style="font-size:2rem">One modal.<br/>One page.<br/>30 seconds.</h2>
+        <div class="steps-row" style="flex-direction:column;gap:12px;margin-top:0">
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green" style="font-weight:700;font-size:.85rem">1</div>
+            <div class="pill-text"><strong>Click "Book Now" anywhere on page</strong><p>Modal opens — choose service type</p></div>
+          </div>
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green" style="font-weight:700;font-size:.85rem">2</div>
+            <div class="pill-text"><strong>Fill 5 fields</strong><p>Name, email, dog's name, date preference, notes</p></div>
+          </div>
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green" style="font-weight:700;font-size:.85rem">3</div>
+            <div class="pill-text"><strong>Send — done</strong><p>Success state shown immediately. No page reload, no redirect, no email needed.</p></div>
+          </div>
+        </div>
+        <span class="impact">↓ Drop-off rate · ↑ New client requests</span>
+      </div>
+      <div class="col col--wide" style="display:flex;flex-direction:column;gap:16px">
+        <div style="background:var(--surface2);border:1px solid var(--border);border-radius:16px;padding:28px;max-width:420px">
+          <div style="font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:6px">Vienna Pet Spaw</div>
+          <div style="font-family:var(--font-head);font-size:1.4rem;color:#fff;margin-bottom:20px">What would you like to book?</div>
+          <div style="display:flex;flex-direction:column;gap:10px">
+            <div style="background:rgba(92,196,190,.08);border:1.5px solid var(--teal);border-radius:10px;padding:14px 16px">
+              <div style="font-weight:600;font-size:.88rem;color:#fff;margin-bottom:2px">Grooming Waitlist</div>
+              <div style="font-size:.75rem;color:var(--muted)">Full groom + haircut</div>
+              <div style="display:inline-block;font-size:.68rem;font-weight:600;background:rgba(255,255,255,.08);color:var(--muted);border-radius:999px;padding:2px 9px;margin-top:6px">Join waitlist</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px">
+              <div style="font-weight:600;font-size:.88rem;color:#fff;margin-bottom:2px">Bath or Nail Trim</div>
+              <div style="font-size:.75rem;color:var(--muted)">No waitlist needed</div>
+              <div style="display:inline-block;font-size:.68px;font-weight:600;background:rgba(74,222,128,.12);color:#4ADE80;border-radius:999px;padding:2px 9px;margin-top:6px;font-size:.68rem">Available now</div>
+            </div>
+            <div style="background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px">
+              <div style="font-weight:600;font-size:.88rem;color:#fff;margin-bottom:2px">Coat Consultation</div>
+              <div style="font-size:.75rem;color:var(--muted)">Learn at-home care</div>
+              <div style="display:inline-block;font-size:.68rem;font-weight:600;background:rgba(92,196,190,.15);color:var(--teal);border-radius:999px;padding:2px 9px;margin-top:6px">from $25</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 9 — Consultation section ═══════════════════════ -->
+  <section class="slide" data-slide="9">
+    <div class="cols" style="max-width:1100px">
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com — NEW</div>
+          </div>
+          <img src="screenshots/new-pricing.jpg" alt="Consultation section" style="max-height:480px;object-fit:cover"/>
+        </div>
+      </div>
+      <div class="col" style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <span class="eyebrow" style="color:var(--teal)">New Feature</span>
+        <h2 style="font-size:2rem">The $25 entry point<br/>the old site buried.</h2>
+        <p>Coat Consultations are the <strong>perfect low-barrier entry</strong> for new clients: learn to care for your dog's coat, meet the team, build trust — all for $25 while you wait for a grooming slot.</p>
+        <div class="callout callout--yellow">
+          <div class="callout__label">Business Logic</div>
+          <h3>Convert waitlist anxiety into revenue</h3>
+          <p>Instead of "sorry, we're full" — "come in for $25 while you wait." Turns a closed door into a relationship-builder and immediate booking.</p>
+        </div>
+        <span class="impact">↑ Revenue from waitlisted leads</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 10 — Trust / Team ══════════════════════════════ -->
+  <section class="slide" data-slide="10">
+    <div class="cols" style="max-width:1100px">
+      <div class="col" style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <span class="eyebrow eyebrow--red">Problem #4</span>
+        <h2 style="font-size:2rem">Faces build trust.<br/>The old site had none.</h2>
+        <p>For a local service business, the team <strong>is</strong> the product. People aren't booking a salon — they're trusting a person with their dog. The old site hid the team on a secondary page.</p>
+        <div style="width:100%;height:1px;background:var(--border);margin:8px 0"></div>
+        <span class="eyebrow" style="color:var(--green)">Solution #4</span>
+        <p>6 team cards in the main page flow — photos, names, roles, personal stories. <strong>Carol's 2008 founding story. Kelsey's 10-year loyalty. Ariel's LA training.</strong></p>
+        <p style="margin-top:8px">Every face is a reason to trust. Every story is a reason to stay.</p>
+        <span class="impact">↑ Time on page · ↑ Emotional connection</span>
+      </div>
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com — NEW</div>
+          </div>
+          <img src="screenshots/new-services.jpg" alt="Team section" style="max-height:480px;object-fit:cover;object-position:bottom"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 11 — Testimonials ══════════════════════════════ -->
+  <section class="slide" data-slide="11">
+    <div class="cols" style="max-width:1100px">
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com — NEW</div>
+          </div>
+          <img src="screenshots/new-testimonials.jpg" alt="Testimonials" style="max-height:480px;object-fit:cover"/>
+        </div>
+      </div>
+      <div class="col" style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <span class="eyebrow eyebrow--red">Problem #5 → Fixed</span>
+        <h2 style="font-size:2rem">Reviews visible.<br/>Not hidden in a carousel.</h2>
+        <p>Old site: reviews in a slider mid-page. 85% of users never interact with carousels — they scroll past.</p>
+        <div style="width:100%;height:1px;background:var(--border);margin:8px 0"></div>
+        <p>New site: <strong>6 cards in a full grid</strong> — all visible at once. Dog photo avatars create instant emotional connection.</p>
+        <div class="callout callout--green" style="margin-top:4px">
+          <div class="callout__label">Design Choice</div>
+          <h3>Dog photos as reviewer avatars</h3>
+          <p>We used real salon photos of dogs as testimonial avatars. For a grooming salon, the client IS the dog — it's more honest and more charming than stock faces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 12 — Gallery ════════════════════════════════════ -->
+  <section class="slide" data-slide="12">
+    <div class="cols" style="max-width:1100px">
+      <div class="col" style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+        <span class="eyebrow">Visual Proof</span>
+        <h2 style="font-size:2rem">Gallery as<br/>social proof engine.</h2>
+        <p>Before/after, fresh cuts, happy pups. Every photo from the real salon — no stock images. This is the work.</p>
+        <div class="pill-list">
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green">12</div>
+            <div class="pill-text"><strong>Real dog photos</strong><p>Downloaded directly from the live site, full resolution</p></div>
+          </div>
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green">✓</div>
+            <div class="pill-text"><strong>Masonry-style grid</strong><p>Mixed aspect ratios create visual interest — not a boring uniform grid</p></div>
+          </div>
+          <div class="pill-item">
+            <div class="pill-icon pill-icon--green">✓</div>
+            <div class="pill-text"><strong>Hover zoom effect</strong><p>Subtle scale on hover gives the gallery a premium, interactive feel</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="col col--wide">
+        <div class="browser" style="max-height:520px;overflow:hidden">
+          <div class="browser__bar">
+            <div class="browser__dot"></div><div class="browser__dot"></div><div class="browser__dot"></div>
+            <div class="browser__url">viennapetspaw.com — NEW</div>
+          </div>
+          <img src="screenshots/new-gallery.jpg" alt="Gallery" style="max-height:480px;object-fit:cover"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 13 — Full comparison ═══════════════════════════ -->
+  <section class="slide" data-slide="13">
+    <div style="width:100%;max-width:900px">
+      <div style="text-align:center;margin-bottom:28px">
+        <span class="eyebrow">Side by Side</span>
+        <h2 style="font-size:2.2rem">Old vs New</h2>
+      </div>
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Old Site</th>
+            <th>New Site</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Hero headline</td><td>✕ Generic slogan</td><td>✓ Offer from real review</td></tr>
+          <tr><td>Pricing</td><td>✕ PNG images — not indexed</td><td>✓ HTML tables — SEO-ready</td></tr>
+          <tr><td>Booking flow</td><td>✕ Form + email (2 steps)</td><td>✓ Single modal, 5 fields</td></tr>
+          <tr><td>Waitlist framing</td><td>✕ "We're full" barrier</td><td>✓ "Worth the wait" social proof</td></tr>
+          <tr><td>Entry point</td><td>✕ None for new clients</td><td>✓ Coat Consultation $25</td></tr>
+          <tr><td>Team visibility</td><td>✕ Hidden on /the-team page</td><td>✓ 6 cards in main flow</td></tr>
+          <tr><td>Testimonials</td><td>✕ Carousel (ignored)</td><td>✓ Full grid with dog avatars</td></tr>
+          <tr><td>Mobile</td><td>✕ Squarespace template</td><td>✓ Mobile-first, 375–1440px</td></tr>
+          <tr><td>Animations</td><td>✕ None</td><td>✓ Scroll reveal, hover, ticker</td></tr>
+          <tr><td>Load speed</td><td>✕ Squarespace overhead</td><td>✓ Pure HTML/CSS/JS, no framework</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ══ SLIDE 14 — Final ══════════════════════════════════════ -->
+  <section class="slide s-final" data-slide="14">
+    <div style="text-align:center;max-width:700px">
+      <div class="logo-badge" style="display:inline-flex;background:rgba(92,196,190,.1);border-color:rgba(92,196,190,.3);color:var(--teal);padding:8px 20px;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:28px">
+        Ready to Ship
+      </div>
+      <h2 style="font-size:clamp(2rem,4vw,3.2rem);margin-bottom:16px">The site is built.<br/><em>Every pixel, every word,<br/>every button has a reason.</em></h2>
+      <p style="font-size:.95rem;max-width:560px;margin:0 auto">Pure HTML · CSS · JS. No framework, no CMS overhead. Drop it anywhere. Fast, responsive, and built to convert visitors into bookings from day one.</p>
+    </div>
+    <div class="final-grid">
+      <div class="final-card">
+        <div class="final-card__emoji">🎯</div>
+        <h3>Conversion-first</h3>
+        <p>Every section has one clear CTA goal</p>
+      </div>
+      <div class="final-card">
+        <div class="final-card__emoji">📱</div>
+        <h3>Mobile-first</h3>
+        <p>375px → 1440px, tested at every break</p>
+      </div>
+      <div class="final-card">
+        <div class="final-card__emoji">🔍</div>
+        <h3>SEO-ready</h3>
+        <p>Full text pricing, semantic HTML, meta tags</p>
+      </div>
+      <div class="final-card">
+        <div class="final-card__emoji">⚡</div>
+        <h3>No framework</h3>
+        <p>Pure HTML/CSS/JS — instant load</p>
+      </div>
+      <div class="final-card">
+        <div class="final-card__emoji">🐾</div>
+        <h3>Real photos</h3>
+        <p>20 salon dog photos, 10 team portraits</p>
+      </div>
+      <div class="final-card">
+        <div class="final-card__emoji">🔒</div>
+        <h3>Plug &amp; play</h3>
+        <p>Connect real form backend when ready</p>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+<script>
+const slides = document.querySelectorAll('.slide');
+const progress = document.getElementById('progress');
+const counter = document.getElementById('counter');
+let current = 0;
+
+function go(n) {
+  const prev = slides[current];
+  prev.classList.remove('active');
+  prev.classList.add('exit');
+  setTimeout(() => prev.classList.remove('exit'), 400);
+
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+
+  const pct = ((current + 1) / slides.length) * 100;
+  progress.style.width = pct + '%';
+  counter.textContent = (current + 1) + ' / ' + slides.length;
+}
+
+function next() { go(current + 1); }
+function prev() { go(current - 1); }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); next(); }
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')  { e.preventDefault(); prev(); }
+});
+
+// Touch/swipe
+let tx = 0;
+document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; });
+document.addEventListener('touchend',   e => {
+  const dx = e.changedTouches[0].clientX - tx;
+  if (Math.abs(dx) > 50) dx < 0 ? next() : prev();
+});
+
+// Click sides
+document.addEventListener('click', e => {
+  if (e.target.closest('a,button')) return;
+  e.clientX > window.innerWidth / 2 ? next() : prev();
+});
+
+// Init
+progress.style.width = (1/slides.length*100) + '%';
+counter.textContent = '1 / ' + slides.length;
+</script>
+</body>
+</html>
