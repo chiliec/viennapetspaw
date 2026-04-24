@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vienna Pet Spaw — Book an Appointment</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --teal:      #2fa8b0;
+      --teal-dark: #1e7f87;
+      --teal-light:#e6f7f8;
+      --cream:     #faf8f4;
+      --warm:      #f5f0e8;
+      --text:      #2c2c2c;
+      --muted:     #7a7a7a;
+      --border:    #ddd;
+      --radius:    12px;
+      --shadow:    0 4px 24px rgba(0,0,0,.10);
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--cream);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 18px 32px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-paw { font-size: 32px; }
+    .logo-text { font-size: 20px; font-weight: bold; color: var(--teal-dark); letter-spacing: .5px; }
+    .logo-sub  { font-size: 12px; color: var(--muted); font-family: sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+
+    /* ── HERO STRIP ── */
+    .hero {
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 48px 24px 40px;
+    }
+    .hero h1 { font-size: clamp(22px,4vw,36px); margin-bottom: 10px; }
+    .hero p  { font-family: sans-serif; font-size: 15px; opacity: .88; max-width: 520px; margin: 0 auto; line-height: 1.6; }
+
+    /* ── TABS ── */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 28px 16px 0;
+    }
+    .tab-btn {
+      font-family: sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 24px;
+      border-radius: 30px;
+      border: 2px solid var(--teal);
+      background: transparent;
+      color: var(--teal-dark);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--teal);
+      color: #fff;
+    }
+
+    /* ── PANELS ── */
+    .panel { display: none; max-width: 680px; margin: 28px auto 80px; padding: 0 16px; }
+    .panel.active { display: block; }
+
+    /* ── FORM CARD ── */
+    .card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 36px 40px;
+    }
+    @media(max-width:520px) { .card { padding: 24px 20px; } }
+
+    .card-title {
+      font-size: 20px;
+      color: var(--teal-dark);
+      margin-bottom: 6px;
+    }
+    .card-sub {
+      font-family: sans-serif;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .form-row { display: flex; gap: 16px; margin-bottom: 18px; }
+    .form-row .form-group { flex: 1; }
+    @media(max-width:500px) { .form-row { flex-direction: column; } }
+
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block;
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .6px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-size: 14px;
+      color: var(--text);
+      background: #fafafa;
+      transition: border-color .2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--teal);
+      background: #fff;
+    }
+    .form-group textarea { resize: vertical; min-height: 90px; }
+
+    .checkbox-group { display: flex; flex-direction: column; gap: 8px; }
+    .checkbox-group label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: normal;
+      text-transform: none;
+      letter-spacing: 0;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .checkbox-group input[type=checkbox] {
+      width: 16px; height: 16px;
+      accent-color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 24px 0;
+    }
+    .section-label {
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--teal);
+      margin-bottom: 16px;
+    }
+
+    .note {
+      background: var(--teal-light);
+      border-left: 3px solid var(--teal);
+      border-radius: 6px;
+      padding: 12px 16px;
+      font-family: sans-serif;
+      font-size: 13px;
+      color: var(--teal-dark);
+      line-height: 1.5;
+      margin-bottom: 22px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--teal);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-family: sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s;
+      letter-spacing: .3px;
+    }
+    .btn-submit:hover { background: var(--teal-dark); }
+
+    .form-footer {
+      font-family: sans-serif;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.5;
+    }
+
+    /* ── PRICE TABLE (services tab) ── */
+    .price-section { margin-bottom: 28px; }
+    .price-section h3 {
+      font-size: 16px;
+      color: var(--teal-dark);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    .price-table { width: 100%; border-collapse: collapse; font-family: sans-serif; font-size: 13px; }
+    .price-table td { padding: 8px 12px; border-bottom: 1px solid #f0f0f0; }
+    .price-table td:last-child { text-align: right; font-weight: 600; color: var(--teal-dark); }
+    .price-table tr:last-child td { border-bottom: none; }
+
+    /* ── CHATBOT ── */
+    #chat-fab {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      width: 58px;
+      height: 58px;
+      background: var(--teal);
+      border: none;
+      border-radius: 50%;
+      box-shadow: 0 4px 20px rgba(47,168,176,.45);
+      cursor: pointer;
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      transition: transform .2s, background .2s;
+    }
+    #chat-fab:hover { background: var(--teal-dark); transform: scale(1.07); }
+
+    #chat-window {
+      position: fixed;
+      bottom: 100px;
+      right: 28px;
+      width: 360px;
+      max-height: 520px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0,0,0,.16);
+      display: flex;
+      flex-direction: column;
+      z-index: 1000;
+      overflow: hidden;
+      transform: scale(0);
+      transform-origin: bottom right;
+      transition: transform .22s cubic-bezier(.34,1.56,.64,1);
+    }
+    #chat-window.open { transform: scale(1); }
+
+    @media(max-width:420px) {
+      #chat-window { width: calc(100vw - 24px); right: 12px; bottom: 88px; }
+    }
+
+    .chat-header {
+      background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+      color: #fff;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .chat-avatar {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.25);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+    .chat-header-text .chat-name  { font-weight: 700; font-size: 14px; font-family: sans-serif; }
+    .chat-header-text .chat-status{ font-size: 11px; opacity: .8; font-family: sans-serif; }
+    .chat-close {
+      margin-left: auto;
+      background: none;
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      opacity: .8;
+      line-height: 1;
+    }
+    .chat-close:hover { opacity: 1; }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f7f9fa;
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-family: sans-serif;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .msg.bot {
+      background: #fff;
+      border: 1px solid var(--border);
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+    .msg.user {
+      background: var(--teal);
+      color: #fff;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-options {
+      padding: 8px 12px 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #f7f9fa;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .opt-btn {
+      padding: 6px 14px;
+      border: 1.5px solid var(--teal);
+      border-radius: 20px;
+      background: #fff;
+      color: var(--teal-dark);
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .opt-btn:hover { background: var(--teal); color: #fff; }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .chat-input-row input {
+      flex: 1;
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 14px;
+      font-family: sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+    .chat-input-row input:focus { border-color: var(--teal); }
+    .chat-send {
+      background: var(--teal);
+      border: none;
+      border-radius: 50%;
+      width: 36px; height: 36px;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+      transition: background .15s;
+    }
+    .chat-send:hover { background: var(--teal-dark); }
+
+    .typing { display: flex; gap: 4px; align-items: center; padding: 4px 0; }
+    .typing span {
+      width: 6px; height: 6px;
+      background: var(--muted);
+      border-radius: 50%;
+      animation: bounce .9s infinite;
+    }
+    .typing span:nth-child(2) { animation-delay: .15s; }
+    .typing span:nth-child(3) { animation-delay: .3s; }
+    @keyframes bounce {
+      0%,80%,100% { transform: translateY(0); }
+      40%          { transform: translateY(-6px); }
+    }
+
+    /* success state */
+    .success-banner {
+      display: none;
+      text-align: center;
+      padding: 32px 24px;
+      font-family: sans-serif;
+    }
+    .success-banner .check { font-size: 48px; margin-bottom: 12px; }
+    .success-banner h3 { color: var(--teal-dark); margin-bottom: 8px; }
+    .success-banner p  { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-paw">🐾</div>
+  <div>
+    <div class="logo-text">Vienna Pet Spaw</div>
+    <div class="logo-sub">Vienna, VA · Since 2008</div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Book an Appointment</h1>
+  <p>We'd love to meet your pup! Fill out the form below or chat with us to find the right service.</p>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab-btn active" onclick="showTab('new-client')">New Client Form</button>
+  <button class="tab-btn" onclick="showTab('bath-nail')">Bath / Nail Trim</button>
+  <button class="tab-btn" onclick="showTab('consultation')">Coat Consultation</button>
+  <button class="tab-btn" onclick="showTab('services')">Services & Pricing</button>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 1: NEW CLIENT / GROOMING WAITLIST
+     ════════════════════════════════ -->
+<div id="panel-new-client" class="panel active">
+  <div class="card">
+    <div class="card-title">New Grooming Client — Waitlist Request</div>
+    <div class="card-sub">
+      Our grooming calendar books far in advance. Complete this form <strong>and</strong> send an email to
+      <a href="mailto:appointments@viennapetspaw.com" style="color:var(--teal)">appointments@viennapetspaw.com</a>
+      to be added to our waitlist. We'll confirm and share current wait times.
+    </div>
+
+    <div class="note">
+      📋 <strong>Vaccination required:</strong> Rabies + Canine Distemper (mandatory). Bordetella + Canine Influenza (strongly recommended).
+    </div>
+
+    <form id="form-new-client" onsubmit="handleSubmit(event,'form-new-client','success-new-client')">
+
+      <div class="section-label">Owner Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" placeholder="Jane" required />
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" placeholder="Smith" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" placeholder="jane@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="(703) 555-0100" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Address / City</label>
+        <input type="text" placeholder="Vienna, VA" />
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">About Your Dog</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Dog's Name *</label>
+          <input type="text" placeholder="Biscuit" required />
+        </div>
+        <div class="form-group">
+          <label>Breed</label>
+          <input type="text" placeholder="Goldendoodle" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="text" placeholder="2 years" />
+        </div>
+        <div class="form-group">
+          <label>Weight (approx)</label>
+          <select>
+            <option value="">Select…</option>
+            <option>Petite — up to 15 lbs</option>
+            <option>Small — 16–25 lbs</option>
+            <option>Medium — 26–49 lbs</option>
+            <option>Large — 50–75 lbs</option>
+            <option>X-Large — 75–100 lbs</option>
+            <option>Giant — 100+ lbs</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Coat Type</label>
+        <select>
+          <option value="">Select…</option>
+          <option>Single Coat (Doodles, Poodles, etc.)</option>
+          <option>Double Coat (Golden Retrievers, Aussies, etc.)</option>
+          <option>Wire/Terrier Coat</option>
+          <option>Short/Smooth Coat</option>
+          <option>Not sure</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Desired Service</label>
+        <select>
+          <option value="">Select…</option>
+          <option>Full Groom (bath + haircut)</option>
+          <option>Spaw Bath only</option>
+          <option>Nail Trim</option>
+          <option>Hand Stripping</option>
+          <option>Not sure — need recommendation</option>
+        </select>
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">Health & Behavior</div>
+
+      <div class="form-group">
+        <label>Vaccinations on file</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" /> Rabies</label>
+          <label><input type="checkbox" /> Canine Distemper</label>
+          <label><input type="checkbox" /> Bordetella</label>
+          <label><input type="checkbox" /> Canine Influenza</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Any behavioral notes?</label>
+        <textarea placeholder="e.g. anxious with nail trims, reactive to other dogs, previous groomer issues…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Health conditions / medications</label>
+        <textarea placeholder="e.g. skin allergies, senior dog (10+), recent surgery…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Preferred groomer (if any)</label>
+        <input type="text" placeholder="No preference / Ariel / Elena / Katie / Wil / Kathryn" />
+      </div>
+      <div class="form-group">
+        <label>Preferred days / times</label>
+        <input type="text" placeholder="e.g. Tue–Fri mornings" />
+      </div>
+      <div class="form-group">
+        <label>Anything else we should know?</label>
+        <textarea placeholder="More detail = better match. Don't be afraid to overshare!"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Submit Waitlist Request →</button>
+      <div class="form-footer">
+        By submitting you agree to our booking policies.<br/>
+        We'll email you to confirm your spot and current wait time.
+      </div>
+    </form>
+
+    <div id="success-new-client" class="success-banner">
+      <div class="check">🐾</div>
+      <h3>You're on the list!</h3>
+      <p>We'll email you at the address provided to confirm your waitlist spot and share current wait times.<br/><br/>
+      In the meantime, <strong>Spaw Baths, Nail Trims, and Coat Consultations</strong> are available now — no wait required!</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 2: BATH / NAIL TRIM
+     ════════════════════════════════ -->
+<div id="panel-bath-nail" class="panel">
+  <div class="card">
+    <div class="card-title">Book a Spaw Bath or Nail Trim</div>
+    <div class="card-sub">Accepting new clients now — no waitlist needed for these services.</div>
+
+    <div class="note">
+      ⏱ Bath appointments: ~2 hours. Please pick up within 2 hours of completion.
+    </div>
+
+    <form id="form-bath-nail" onsubmit="handleSubmit(event,'form-bath-nail','success-bath-nail')">
+
+      <div class="section-label">Contact</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" placeholder="Jane" required />
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" placeholder="Smith" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" placeholder="jane@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="(703) 555-0100" />
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">Dog & Service</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Dog's Name *</label>
+          <input type="text" placeholder="Biscuit" required />
+        </div>
+        <div class="form-group">
+          <label>Breed</label>
+          <input type="text" placeholder="Goldendoodle" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Weight</label>
+          <select>
+            <option value="">Select…</option>
+            <option>Petite — up to 15 lbs</option>
+            <option>Small — 16–25 lbs</option>
+            <option>Medium — 26–49 lbs</option>
+            <option>Large — 50–99 lbs</option>
+            <option>X-Large — 100+ lbs</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Hair Length</label>
+          <select>
+            <option value="">Select…</option>
+            <option>Short</option>
+            <option>Long</option>
+            <option>Double coat</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Service *</label>
+        <select required>
+          <option value="">Select…</option>
+          <option>Spaw Bath</option>
+          <option>Nail Trim</option>
+          <option>Both — Bath + Nail Trim</option>
+          <option>Cat Nail Trim ($25)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Add-ons (optional)</label>
+        <div class="checkbox-group">
+          <label><input type="checkbox" /> Pampered Pooch — nail grind + teeth brushing (+$12)</label>
+          <label><input type="checkbox" /> Nail Grind (+$7)</label>
+          <label><input type="checkbox" /> Soothing Paw Balm (+$5)</label>
+          <label><input type="checkbox" /> Teeth Brushing / Oral Care (+$7)</label>
+          <label><input type="checkbox" /> Nagayu CO₂ Hydrotherapy (+$20)</label>
+          <label><input type="checkbox" /> Colloidal Oatmeal Scrub (+$6)</label>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Preferred date & time</label>
+        <input type="text" placeholder="e.g. Any Tuesday or Wednesday morning" />
+      </div>
+      <div class="form-group">
+        <label>Notes</label>
+        <textarea placeholder="Skittish with nail trims, allergies, anything we should know…"></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Request Appointment →</button>
+      <div class="form-footer">
+        We'll email you to confirm date & time within 1 business day.
+      </div>
+    </form>
+
+    <div id="success-bath-nail" class="success-banner">
+      <div class="check">🛁</div>
+      <h3>Request received!</h3>
+      <p>We'll follow up by email within 1 business day to confirm your appointment.<br/><br/>
+      Questions? Email us at <a href="mailto:appointments@viennapetspaw.com" style="color:var(--teal)">appointments@viennapetspaw.com</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 3: COAT CONSULTATION
+     ════════════════════════════════ -->
+<div id="panel-consultation" class="panel">
+  <div class="card">
+    <div class="card-title">Book a Coat Consultation</div>
+    <div class="card-sub">30–60 min one-on-one session with our Grooming Team Lead. Perfect if you're on the waitlist or just want to learn how to maintain your dog's coat at home.</div>
+
+    <div style="display:flex;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
+      <div style="flex:1;min-width:160px;border:2px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;" onclick="selectPkg(this,'Back to Basics')">
+        <div style="font-family:sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark)">Back to Basics</div>
+        <div style="font-family:sans-serif;font-size:22px;font-weight:800;color:var(--teal);margin:4px 0">$25</div>
+        <div style="font-family:sans-serif;font-size:12px;color:var(--muted);line-height:1.4">Assessment + tool tutorial + brush out + nail trim</div>
+      </div>
+      <div style="flex:1;min-width:160px;border:2px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;" onclick="selectPkg(this,'Tools for Success')">
+        <div style="font-family:sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark)">Tools for Success</div>
+        <div style="font-family:sans-serif;font-size:22px;font-weight:800;color:var(--teal);margin:4px 0">$45</div>
+        <div style="font-family:sans-serif;font-size:12px;color:var(--muted);line-height:1.4">+ Slicker brush + Greyhound comb included</div>
+      </div>
+      <div style="flex:1;min-width:160px;border:2px solid var(--border);border-radius:10px;padding:16px;cursor:pointer;" onclick="selectPkg(this,'Everything but the Table')">
+        <div style="font-family:sans-serif;font-weight:700;font-size:14px;color:var(--teal-dark)">Everything but the Table</div>
+        <div style="font-family:sans-serif;font-size:22px;font-weight:800;color:var(--teal);margin:4px 0">$60</div>
+        <div style="font-family:sans-serif;font-size:12px;color:var(--muted);line-height:1.4">Full tool kit + conditioning spray + brush out + nail trim</div>
+      </div>
+    </div>
+
+    <form id="form-consultation" onsubmit="handleSubmit(event,'form-consultation','success-consultation')">
+      <input type="hidden" id="pkg-selected" name="package" value="" />
+
+      <div class="section-label">Contact</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name *</label>
+          <input type="text" placeholder="Jane" required />
+        </div>
+        <div class="form-group">
+          <label>Last Name *</label>
+          <input type="text" placeholder="Smith" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email *</label>
+          <input type="email" placeholder="jane@email.com" required />
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="(703) 555-0100" />
+        </div>
+      </div>
+
+      <hr class="section-divider" />
+      <div class="section-label">Dog Info</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Dog's Name *</label>
+          <input type="text" placeholder="Biscuit" required />
+        </div>
+        <div class="form-group">
+          <label>Breed</label>
+          <input type="text" placeholder="Goldendoodle" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Main concern</label>
+        <textarea placeholder="e.g. constant matting, don't know how to brush properly, shed everywhere…"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Preferred date</label>
+        <input type="text" placeholder="e.g. Any weekday morning" />
+      </div>
+
+      <button type="submit" class="btn-submit">Book Consultation →</button>
+      <div class="form-footer">Consultations by appointment. We'll confirm within 1 business day.</div>
+    </form>
+
+    <div id="success-consultation" class="success-banner">
+      <div class="check">✂️</div>
+      <h3>Consultation booked!</h3>
+      <p>We'll email you to confirm the date and time.<br/><br/>See you at 101 Church Street NW, Suite A, Vienna, VA.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     TAB 4: SERVICES & PRICING
+     ════════════════════════════════ -->
+<div id="panel-services" class="panel">
+  <div class="card">
+    <div class="card-title">Services & Pricing</div>
+    <div class="card-sub">2026 pricing, effective January 1, 2026. All prices are "starting at" — final price depends on coat condition, behavior, and complexity.</div>
+
+    <div class="price-section">
+      <h3>Full Groom — Single Coat <span style="font-weight:400;font-size:13px;color:var(--muted)">(Doodles, Poodles, etc.)</span></h3>
+      <table class="price-table">
+        <tr><td>Petite (≤15 lbs)</td><td>from $95</td></tr>
+        <tr><td>Small (16–25 lbs)</td><td>from $105</td></tr>
+        <tr><td>Medium (26–49 lbs)</td><td>from $125</td></tr>
+        <tr><td>Large (50–75 lbs)</td><td>from $140</td></tr>
+        <tr><td>X-Large (75–100 lbs)</td><td>from $155</td></tr>
+        <tr><td>Giant (100+ lbs)</td><td>from $170</td></tr>
+      </table>
+    </div>
+
+    <div class="price-section">
+      <h3>Full Groom — Double Coat <span style="font-weight:400;font-size:13px;color:var(--muted)">(Goldens, Aussies, etc.)</span></h3>
+      <table class="price-table">
+        <tr><td>Petite/Small (≤25 lbs)</td><td>from $125</td></tr>
+        <tr><td>Medium (25–50 lbs)</td><td>from $150</td></tr>
+        <tr><td>Large/X-Large (50+ lbs)</td><td>from $200</td></tr>
+      </table>
+    </div>
+
+    <div class="price-section">
+      <h3>Spaw Bath <span style="font-weight:400;font-size:13px;color:var(--muted)">(bath, ear clean, eye rinse, nail trim, brush out, hand dry, blueberry facial)</span></h3>
+      <table class="price-table">
+        <tr><td>Petite (≤15 lbs) — short / long</td><td>$45 / $55</td></tr>
+        <tr><td>Small (16–25 lbs) — short / long</td><td>$55 / $65</td></tr>
+        <tr><td>Medium (26–49 lbs) — short / long</td><td>$65 / $75</td></tr>
+        <tr><td>Large (50–99 lbs) — short / long</td><td>$75 / $85</td></tr>
+        <tr><td>X-Large (100+ lbs) — short / long</td><td>$85+ / $95+</td></tr>
+        <tr><td>Double Coat Petite/Small</td><td>from $100</td></tr>
+        <tr><td>Double Coat Medium/Large</td><td>from $125</td></tr>
+        <tr><td>Double Coat X-Large</td><td>from $150</td></tr>
+      </table>
+    </div>
+
+    <div class="price-section">
+      <h3>Hand Stripping</h3>
+      <table class="price-table">
+        <tr><td>Petite/Small</td><td>from $125</td></tr>
+        <tr><td>Medium/Large</td><td>from $150</td></tr>
+        <tr><td>X-Large</td><td>from $200</td></tr>
+      </table>
+      <div style="font-family:sans-serif;font-size:12px;color:var(--muted);margin-top:8px;">Face/feet/sanitaries/perimeter: $20 less. At-home visits: 2× listed price.</div>
+    </div>
+
+    <div class="price-section">
+      <h3>Coat Consultations</h3>
+      <table class="price-table">
+        <tr><td>Back to Basics — assessment + tutorial + brush out + nail trim</td><td>$25</td></tr>
+        <tr><td>Tools for Success — + slicker brush + Greyhound comb</td><td>$45</td></tr>
+        <tr><td>Everything but the Table — full tool kit + spray + brush out + nail trim</td><td>$60</td></tr>
+      </table>
+    </div>
+
+    <div class="price-section">
+      <h3>Additional Charges</h3>
+      <table class="price-table">
+        <tr><td>De-matting</td><td>$25+</td></tr>
+        <tr><td>Special Handling (aggression / extreme fear)</td><td>$15+</td></tr>
+        <tr><td>Specialty Styling (breed clips, Japanese/Korean styles, mohawks)</td><td>$15+</td></tr>
+        <tr><td>Express Service (no crating, start to finish)</td><td>$15</td></tr>
+        <tr><td>Quiet Time (after hours)</td><td>$15</td></tr>
+      </table>
+    </div>
+
+    <div class="price-section">
+      <h3>Add-ons</h3>
+      <table class="price-table">
+        <tr><td>Pampered Pooch — nail grind + teeth brushing <em>(best value)</em></td><td>+$12</td></tr>
+        <tr><td>Nail Grind</td><td>+$7</td></tr>
+        <tr><td>Soothing Paw Balm</td><td>+$5</td></tr>
+        <tr><td>Teeth Brushing / Oral Care</td><td>+$7</td></tr>
+        <tr><td>Nagayu CO₂ Hydrotherapy</td><td>+$20</td></tr>
+        <tr><td>Colloidal Oatmeal Scrub</td><td>+$6</td></tr>
+        <tr><td>Dead Sea Mineral Mud Bath</td><td>+$10</td></tr>
+        <tr><td>Douxo Medicated Bath (full / feet only)</td><td>+$14 / +$7</td></tr>
+        <tr><td>Flea Treatment</td><td>+$15+</td></tr>
+        <tr><td>Tick Removal</td><td>+$5+</td></tr>
+        <tr><td>Cat Nail Trim (call ahead)</td><td>$25</td></tr>
+      </table>
+    </div>
+
+    <div style="text-align:center;padding-top:8px;">
+      <button class="btn-submit" onclick="showTab('new-client');window.scrollTo({top:0,behavior:'smooth'})">Book an Appointment →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CHATBOT
+     ════════════════════════════════ -->
+<button id="chat-fab" onclick="toggleChat()" title="Chat with us">🐾</button>
+
+<div id="chat-window">
+  <div class="chat-header">
+    <div class="chat-avatar">🐶</div>
+    <div class="chat-header-text">
+      <div class="chat-name">Vienna Pet Spaw</div>
+      <div class="chat-status">Typically replies in minutes</div>
+    </div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+
+  <div class="chat-messages" id="chat-messages"></div>
+
+  <div class="chat-options" id="chat-options"></div>
+
+  <div class="chat-input-row">
+    <input type="text" id="chat-input" placeholder="Type a message…" onkeydown="if(event.key==='Enter')sendMessage()" />
+    <button class="chat-send" onclick="sendMessage()">➤</button>
+  </div>
+</div>
+
+<script>
+  /* ── TABS ── */
+  function showTab(id) {
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('panel-' + id).classList.add('active');
+    const idx = ['new-client','bath-nail','consultation','services'].indexOf(id);
+    document.querySelectorAll('.tab-btn')[idx].classList.add('active');
+  }
+
+  /* ── FORM SUBMIT (placeholder) ── */
+  function handleSubmit(e, formId, successId) {
+    e.preventDefault();
+    document.getElementById(formId).style.display = 'none';
+    document.getElementById(successId).style.display = 'block';
+  }
+
+  /* ── CONSULTATION PACKAGE SELECT ── */
+  function selectPkg(el, name) {
+    document.querySelectorAll('#panel-consultation .card > div:nth-child(3) > div').forEach(d => {
+      d.style.borderColor = 'var(--border)';
+      d.style.background = '#fff';
+    });
+    el.style.borderColor = 'var(--teal)';
+    el.style.background = 'var(--teal-light)';
+    document.getElementById('pkg-selected').value = name;
+  }
+
+  /* ── CHATBOT ── */
+  let chatOpen = false;
+  let chatStep = 0;
+
+  const flow = [
+    {
+      bot: "Hi there! 🐾 Welcome to Vienna Pet Spaw. I'm here to help you book an appointment or answer questions. What can I help you with today?",
+      options: ["Book a grooming appointment", "Book a Spaw Bath / Nail Trim", "Book a Coat Consultation ($25–60)", "Pricing & services", "Location & hours"]
+    },
+    {
+      "Book a grooming appointment": {
+        bot: "Our grooming calendar books far in advance, but we'd love to add you to the waitlist! 🐩 What breed and size is your dog?",
+        options: ["Small (under 25 lbs)", "Medium (26–49 lbs)", "Large (50+ lbs)", "Giant / Not sure"]
+      },
+      "Book a Spaw Bath / Nail Trim": {
+        bot: "Great news — we're accepting new clients for baths and nail trims right now, no waiting! 🛁\n\nWould you like to fill out the form or get pricing first?",
+        options: ["See pricing", "Fill out form now", "What's included in a bath?"]
+      },
+      "Book a Coat Consultation ($25–60)": {
+        bot: "Coat consultations are perfect for learning how to maintain your dog's coat between appointments — especially great while you wait for a grooming slot! 🎓\n\nWe have 3 packages starting at just $25. Would you like details?",
+        options: ["Yes, tell me about packages", "Book the $25 Back to Basics", "Book the $45 Tools for Success", "Book the $60 full package"]
+      },
+      "Pricing & services": {
+        bot: "Here's a quick overview:\n\n🐩 Full Groom: from $95 (Petite) to $170+ (Giant)\n🛁 Spaw Bath: from $45 (Petite, short) to $95+ (XL)\n✂️ Hand Stripping: from $125\n📚 Coat Consultation: $25–$60\n💅 Nail Trim: included in most services\n\nWant details on any specific service?",
+        options: ["Full groom prices", "Bath prices", "Add-ons", "Book an appointment"]
+      },
+      "Location & hours": {
+        bot: "📍 101 Church Street NW, Suite A\nVienna, VA 22180\n\n🕐 Hours:\nTue–Fri: 9am–5pm\nSat: 9am–4pm\nSun–Mon: By appointment only\n\n📧 appointments@viennapetspaw.com\n📧 kelsey@viennapetspaw.com (general)\n\nWe're cashless — Visa, MC, Amex, Discover, Apple Pay & Google Pay accepted.",
+        options: ["Book an appointment", "How do I get on the waitlist?"]
+      }
+    },
+    {
+      "Small (under 25 lbs)": {
+        bot: "Got it! For a small single-coat dog, a full groom starts at $105. 🐾\n\nTo get on our waitlist, you'll need to:\n1. Fill out our New Client Form\n2. Email appointments@viennapetspaw.com to be added\n\nReady to fill out the form?",
+        options: ["Open the waitlist form", "What vaccinations are required?", "How long is the wait?"]
+      },
+      "Medium (26–49 lbs)": {
+        bot: "A medium single-coat dog starts at $125 for a full groom. 🐾\n\nOur waitlist is the first step — once we have your info, we'll confirm your spot and share current wait times.",
+        options: ["Open the waitlist form", "What vaccinations are required?", "How long is the wait?"]
+      },
+      "Large (50+ lbs)": {
+        bot: "Large single-coat dogs start at $140, and double-coat (like Goldens) start at $150–$200+ depending on size. 🐾\n\nShall I help you start the waitlist process?",
+        options: ["Open the waitlist form", "What vaccinations are required?"]
+      },
+      "Giant / Not sure": {
+        bot: "No worries! Giant breeds (100+ lbs) start at $170 for single coat. Our team can also give you a better estimate after your first visit.\n\nWant to jump on the waitlist?",
+        options: ["Open the waitlist form", "What vaccinations are required?"]
+      },
+      "See pricing": {
+        bot: "Spaw Bath pricing (includes wash, ear cleaning, eye rinse, nail trim, brush out, hand drying & blueberry facial):\n\nPetite: $45–55 · Small: $55–65 · Medium: $65–75 · Large: $75–85 · XL: $85–95+\nDouble coat: from $100–$150\n\nReady to book?",
+        options: ["Book a bath now", "What's included?"]
+      },
+      "Fill out form now": { bot: "Opening the Bath & Nail Trim form for you!", options: ["Done ✓"], action: () => { showTab('bath-nail'); toggleChat(); } },
+      "What's included in a bath?": {
+        bot: "Our Signature Spaw Bath includes:\n✦ Wash & blow dry\n✦ Ear cleaning (plucking on request)\n✦ Eye rinse\n✦ Nail trim\n✦ Brush out & de-shed\n✦ Anal gland expression (on request)\n✦ South Bark's Blueberry Facial 🫐\n\nAdd-ons available: nail grind, teeth brushing, paw balm, oatmeal scrub, and more.",
+        options: ["Book a bath", "What are the add-on prices?"]
+      },
+      "Yes, tell me about packages": {
+        bot: "📚 Coat Consultation Packages:\n\n$25 — Back to Basics\nAssessment + tool tutorial + brush out + nail trim\n\n$45 — Tools for Success\nSame + slicker brush & Greyhound comb to take home\n\n$60 — Everything but the Table\nFull tool kit + conditioning spray + brush out + nail trim\n\nAll sessions are 30–60 min, one-on-one with our Grooming Team Lead.",
+        options: ["Book the $25 package", "Book the $45 package", "Book the $60 package"]
+      },
+      "How do I get on the waitlist?": {
+        bot: "Two steps required:\n1️⃣ Fill out our New Client Form (with vaccination records)\n2️⃣ Email appointments@viennapetspaw.com stating you want to be on the waitlist\n\n⚠️ Both steps are required — we can't add you to the list otherwise. We'll email you back to confirm your spot!",
+        options: ["Open the waitlist form", "What vaccinations are required?"]
+      },
+      "Open the waitlist form": { bot: "Opening the New Client waitlist form for you! 🐾", options: [], action: () => { showTab('new-client'); toggleChat(); } },
+      "What vaccinations are required?": {
+        bot: "Required for all clients:\n✅ Rabies\n✅ Canine Distemper\n\nStrongly recommended:\n⚠️ Bordetella\n⚠️ Canine Influenza (airborne — risk if unvaccinated among other dogs)\n\nPlease attach your vet records to the New Client Form.",
+        options: ["Open the waitlist form", "Got it, what's next?"]
+      },
+      "How long is the wait?": {
+        bot: "Wait times vary by groomer and service type. Once you submit the form and email us, we'll reply with the current wait time for your preferred groomer.\n\nMany clients get on a recurring schedule — which makes rescheduling much easier!",
+        options: ["Open the waitlist form"]
+      },
+      default: {
+        bot: "I'd love to help with that! 🐾 For the most accurate info, reach out directly:\n📧 appointments@viennapetspaw.com\n📧 kelsey@viennapetspaw.com\n\nOr fill out a form and we'll get back to you within 1 business day.",
+        options: ["Open the waitlist form", "See all services"]
+      }
+    }
+  ];
+
+  let currentOptions = [];
+
+  function toggleChat() {
+    chatOpen = !chatOpen;
+    document.getElementById('chat-window').classList.toggle('open', chatOpen);
+    if (chatOpen && chatStep === 0) {
+      setTimeout(() => addBotMsg(flow[0].bot, flow[0].options), 400);
+      chatStep = 1;
+    }
+  }
+
+  function addBotMsg(text, options, action) {
+    const msgs = document.getElementById('chat-messages');
+
+    // typing indicator
+    const typing = document.createElement('div');
+    typing.className = 'msg bot';
+    typing.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+    msgs.appendChild(typing);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    setTimeout(() => {
+      msgs.removeChild(typing);
+      const m = document.createElement('div');
+      m.className = 'msg bot';
+      m.style.whiteSpace = 'pre-line';
+      m.textContent = text;
+      msgs.appendChild(m);
+      msgs.scrollTop = msgs.scrollHeight;
+      if (action) action();
+      renderOptions(options || []);
+    }, 700);
+  }
+
+  function addUserMsg(text) {
+    const msgs = document.getElementById('chat-messages');
+    const m = document.createElement('div');
+    m.className = 'msg user';
+    m.textContent = text;
+    msgs.appendChild(m);
+    msgs.scrollTop = msgs.scrollHeight;
+  }
+
+  function renderOptions(opts) {
+    const container = document.getElementById('chat-options');
+    container.innerHTML = '';
+    currentOptions = opts;
+    opts.forEach(opt => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => handleOption(opt);
+      container.appendChild(btn);
+    });
+  }
+
+  function handleOption(opt) {
+    addUserMsg(opt);
+    document.getElementById('chat-options').innerHTML = '';
+
+    const lookup = chatStep <= 1 ? flow[1] : flow[2];
+    const response = lookup[opt] || flow[2].default;
+
+    setTimeout(() => {
+      addBotMsg(response.bot, response.options, response.action);
+    }, 200);
+    chatStep = 2;
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('chat-input');
+    const text = input.value.trim();
+    if (!text) return;
+    input.value = '';
+    addUserMsg(text);
+    document.getElementById('chat-options').innerHTML = '';
+
+    // simple keyword matching
+    const t = text.toLowerCase();
+    let response;
+    if (t.includes('price') || t.includes('cost') || t.includes('how much'))
+      response = flow[1]['Pricing & services'];
+    else if (t.includes('bath') || t.includes('nail'))
+      response = flow[1]['Book a Spaw Bath / Nail Trim'];
+    else if (t.includes('waitlist') || t.includes('groom'))
+      response = flow[1]['Book a grooming appointment'];
+    else if (t.includes('hour') || t.includes('location') || t.includes('address') || t.includes('where'))
+      response = flow[1]['Location & hours'];
+    else if (t.includes('consult'))
+      response = flow[1]['Book a Coat Consultation ($25–60)'];
+    else
+      response = flow[2].default;
+
+    setTimeout(() => addBotMsg(response.bot, response.options, response.action), 300);
+  }
+</script>
+</body>
+</html>

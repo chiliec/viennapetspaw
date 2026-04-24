@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vienna Pet Spaw — Premier Dog Grooming Since 2008</title>
+  <meta name="description" content="Boutique dog grooming salon in Vienna, VA. Natural eco-friendly products, certified groomers, since 2008. Join our waitlist or book a Coat Consultation today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       NAVBAR
+  ══════════════════════════════════════ -->
+  <header class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <a href="#" class="navbar__logo" aria-label="Vienna Pet Spaw home">
+        <img src="logo.svg" alt="Vienna Pet Spaw" class="navbar__logo-img" width="180" height="72" />
+      </a>
+      <nav class="navbar__nav" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#team">Team</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="btn btn--navy btn--sm navbar__cta" onclick="openModal()">Book Now</button>
+      <button class="navbar__burger" id="burger" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="navbar__mobile" id="mobile-menu">
+      <a href="#services" onclick="closeMobile()">Services</a>
+      <a href="#team" onclick="closeMobile()">Team</a>
+      <a href="#gallery" onclick="closeMobile()">Gallery</a>
+      <a href="#contact" onclick="closeMobile()">Contact</a>
+      <button class="btn btn--navy" onclick="closeMobile();openModal()">Book Now</button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO
+  ══════════════════════════════════════ -->
+  <section class="hero" id="home">
+    <div class="hero__inner">
+      <div class="hero__text reveal">
+        <span class="hero__badge">Boutique Grooming · Vienna, VA</span>
+        <h1 class="hero__headline">Your dog walks in<br/><em>nervous.</em> Walks out<br/><em>calm.</em></h1>
+        <p class="hero__sub">Natural eco-friendly products, certified groomers, and 16 years of care that actually shows. Vienna's most trusted boutique salon.</p>
+        <div class="hero__actions">
+          <button class="btn btn--navy btn--lg" onclick="openModal('waitlist')">Join Waitlist</button>
+          <button class="btn btn--outline btn--lg" onclick="openModal('consultation')">Book Consultation <span class="btn__price">from $25</span></button>
+        </div>
+        <p class="hero__note">Accepting new clients for Spaw Baths &amp; Nail Trims — no wait required</p>
+      </div>
+      <div class="hero__visual reveal reveal--delay">
+        <div class="hero__img-wrap">
+          <img src="photos/home/home-hero-1.jpg" alt="Happy dog after grooming at Vienna Pet Spaw" width="600" height="700" fetchpriority="high" />
+          <div class="hero__img-badge">
+            <strong>16+</strong>
+            <span>years of<br/>trusted care</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TRUST TICKER
+  ══════════════════════════════════════ -->
+  <div class="ticker" aria-label="Key facts about Vienna Pet Spaw">
+    <div class="ticker__track">
+      <span class="ticker__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Since 2008</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Vienna, VA</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Natural &amp; Eco-Friendly Products</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Certified Groomers</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Hand Stripping Available</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Compassionate &amp; Holistic Approach</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg> Since 2008</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Vienna, VA</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Natural &amp; Eco-Friendly Products</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Certified Groomers</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Hand Stripping Available</span>
+      <span class="ticker__sep">·</span>
+      <span class="ticker__item">Compassionate &amp; Holistic Approach</span>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       PROBLEM / SOLUTION
+  ══════════════════════════════════════ -->
+  <section class="split-section" id="about">
+    <div class="split-section__inner container">
+      <div class="split-section__img reveal">
+        <img src="photos/home/home-section-3.jpg" alt="Vienna Pet Spaw salon interior" loading="lazy" width="580" height="500" />
+      </div>
+      <div class="split-section__text reveal reveal--delay">
+        <span class="eyebrow">Why Vienna Pet Spaw</span>
+        <h2>Finding a groomer you can trust is harder than it sounds.</h2>
+        <p>You want to drop off your dog and not worry. But most salons are a conveyor belt — your pup is just the next appointment. They come home anxious, or cut too short, or you're back to square one searching again.</p>
+        <p>Vienna Pet Spaw is different. We're a small boutique salon where the team genuinely loves what they do. Carol opened this place in 2008 out of passion — and that same care has guided every appointment since.</p>
+        <div class="split-section__stats">
+          <div class="stat">
+            <strong>16+</strong>
+            <span>Years in Vienna</span>
+          </div>
+          <div class="stat">
+            <strong>100%</strong>
+            <span>Natural products</span>
+          </div>
+          <div class="stat">
+            <strong>9</strong>
+            <span>Expert groomers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       BENEFITS
+  ══════════════════════════════════════ -->
+  <section class="benefits" id="benefits">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">What sets us apart</span>
+        <h2>Grooming that goes beyond the cut</h2>
+      </div>
+      <div class="benefits__grid">
+        <div class="benefit-card reveal">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Only Natural Products</h3>
+          <p>Isle of Dogs, iGroom, Bobbi Panter — soap and sulfate free. Safe for every coat type and sensitive skin.</p>
+        </div>
+        <div class="benefit-card reveal reveal--delay">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l2 7h7l-5.5 4 2 7L12 16l-5.5 4 2-7L3 9h7z"/></svg>
+          </div>
+          <h3>Certified, Experienced Groomers</h3>
+          <p>All breed cuts, hand stripping, Asian fusion, creative grooming. Our team averages 10+ years of hands-on experience.</p>
+        </div>
+        <div class="benefit-card reveal reveal--delay-2">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </div>
+          <h3>We Welcome Difficult Dogs</h3>
+          <p>Banned from other salons? Anxious? Senior? We work patiently with every dog. Special Handling available.</p>
+        </div>
+        <div class="benefit-card reveal">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+          </div>
+          <h3>3–4 Hour Windows</h3>
+          <p>No rushed cuts. Your dog gets proper attention, not a hurried session between back-to-back appointments.</p>
+        </div>
+        <div class="benefit-card reveal reveal--delay">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Real Community</h3>
+          <p>Not a chain. Our regular clients book a year in advance because they trust us — and their dogs love coming back.</p>
+        </div>
+        <div class="benefit-card reveal reveal--delay-2">
+          <div class="benefit-card__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3>Boutique, Not a Factory</h3>
+          <p>Small team, open-concept salon. Your dog is always in plain sight of our staff — never left unattended.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       COAT CONSULTATIONS
+  ══════════════════════════════════════ -->
+  <section class="consult-section" id="consultations">
+    <div class="container">
+      <div class="consult-section__inner">
+        <div class="consult-section__text reveal">
+          <span class="eyebrow eyebrow--light">While you wait for a grooming slot</span>
+          <h2>Start with a Coat Consultation</h2>
+          <p>Our most underrated service. A 30–60 min one-on-one with our Grooming Team Lead — learn exactly how to maintain your dog's coat at home, which tools to use, and what to avoid.</p>
+          <p>Perfect for new dog owners, doodle parents, and anyone on our waitlist who wants to stay ahead of matting.</p>
+          <button class="btn btn--mint btn--lg" onclick="openModal('consultation')">Book a Consultation →</button>
+        </div>
+        <div class="consult-section__cards reveal reveal--delay">
+          <div class="consult-card">
+            <div class="consult-card__price">$25</div>
+            <h4>Back to Basics</h4>
+            <p>Assessment + tool tutorial + brush out + nail trim</p>
+          </div>
+          <div class="consult-card consult-card--featured">
+            <div class="consult-card__badge">Popular</div>
+            <div class="consult-card__price">$45</div>
+            <h4>Tools for Success</h4>
+            <p>Same + slicker brush &amp; Greyhound comb to take home</p>
+          </div>
+          <div class="consult-card">
+            <div class="consult-card__price">$60</div>
+            <h4>Everything but the Table</h4>
+            <p>Full tool kit + conditioning spray + brush out + nail trim</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       SERVICES & PRICING
+  ══════════════════════════════════════ -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">2026 Pricing</span>
+        <h2>Services &amp; Pricing</h2>
+        <p class="section-sub">All prices start at listed rate. Final price may vary based on coat condition, size, and complexity.</p>
+      </div>
+      <div class="services__tabs reveal">
+        <button class="tab-btn active" onclick="switchTab(this,'full-groom')">Full Groom</button>
+        <button class="tab-btn" onclick="switchTab(this,'bath')">Spaw Bath</button>
+        <button class="tab-btn" onclick="switchTab(this,'addons')">Add-ons</button>
+        <button class="tab-btn" onclick="switchTab(this,'other')">Other</button>
+      </div>
+      <div class="services__content">
+        <div class="tab-panel active" id="tab-full-groom">
+          <div class="price-cols">
+            <div class="price-col">
+              <h4>Single Coat <span>(Doodles, Poodles)</span></h4>
+              <div class="price-row"><span>Petite — up to 15 lbs</span><strong>from $95</strong></div>
+              <div class="price-row"><span>Small — 16–25 lbs</span><strong>from $105</strong></div>
+              <div class="price-row"><span>Medium — 26–49 lbs</span><strong>from $125</strong></div>
+              <div class="price-row"><span>Large — 50–75 lbs</span><strong>from $140</strong></div>
+              <div class="price-row"><span>X-Large — 75–100 lbs</span><strong>from $155</strong></div>
+              <div class="price-row"><span>Giant — 100+ lbs</span><strong>from $170</strong></div>
+            </div>
+            <div class="price-col">
+              <h4>Double Coat <span>(Goldens, Aussies)</span></h4>
+              <div class="price-row"><span>Petite/Small — up to 25 lbs</span><strong>from $125</strong></div>
+              <div class="price-row"><span>Medium — 25–50 lbs</span><strong>from $150</strong></div>
+              <div class="price-row"><span>Large/X-Large — 50+ lbs</span><strong>from $200</strong></div>
+              <div class="price-row price-row--divider"><span>Hand Stripping — Petite/Small</span><strong>from $125</strong></div>
+              <div class="price-row"><span>Hand Stripping — Medium/Large</span><strong>from $150</strong></div>
+              <div class="price-row"><span>Hand Stripping — X-Large</span><strong>from $200</strong></div>
+              <p class="price-note">Face/feet/sanitaries/perimeter: $20 less. At-home visits: 2× above pricing.</p>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-bath">
+          <div class="price-cols">
+            <div class="price-col">
+              <h4>Spaw Bath includes <span>wash · ear clean · eye rinse · nail trim · brush out · hand dry · blueberry facial</span></h4>
+              <div class="price-row"><span>Petite (≤15 lbs) — short / long hair</span><strong>$45 / $55</strong></div>
+              <div class="price-row"><span>Small (16–25 lbs) — short / long hair</span><strong>$55 / $65</strong></div>
+              <div class="price-row"><span>Medium (26–49 lbs) — short / long hair</span><strong>$65 / $75</strong></div>
+              <div class="price-row"><span>Large (50–99 lbs) — short / long hair</span><strong>$75 / $85</strong></div>
+              <div class="price-row"><span>X-Large (100+ lbs) — short / long hair</span><strong>$85+ / $95+</strong></div>
+            </div>
+            <div class="price-col">
+              <h4>Double Coat Bath</h4>
+              <div class="price-row"><span>Petite/Small (≤25 lbs)</span><strong>from $100</strong></div>
+              <div class="price-row"><span>Medium/Large (25–50 lbs)</span><strong>from $125</strong></div>
+              <div class="price-row"><span>X-Large (50+ lbs)</span><strong>from $150</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-addons">
+          <div class="price-cols">
+            <div class="price-col">
+              <h4>Enhancements</h4>
+              <div class="price-row"><span>Pampered Pooch — nail grind + teeth brushing</span><strong>+$12</strong></div>
+              <div class="price-row"><span>Nail Grind</span><strong>+$7</strong></div>
+              <div class="price-row"><span>Soothing Paw Balm</span><strong>+$5</strong></div>
+              <div class="price-row"><span>Teeth Brushing / Oral Care</span><strong>+$7</strong></div>
+              <div class="price-row"><span>Nagayu CO₂ Hydrotherapy</span><strong>+$20</strong></div>
+              <div class="price-row"><span>Colloidal Oatmeal Scrub</span><strong>+$6</strong></div>
+              <div class="price-row"><span>Dead Sea Mineral Mud Bath</span><strong>+$10</strong></div>
+              <div class="price-row"><span>Douxo Medicated Bath (full / feet)</span><strong>+$14 / +$7</strong></div>
+              <div class="price-row"><span>Flea Treatment</span><strong>+$15+</strong></div>
+              <div class="price-row"><span>Tick Removal</span><strong>+$5+</strong></div>
+            </div>
+            <div class="price-col">
+              <h4>Additional Charges</h4>
+              <div class="price-row"><span>De-matting</span><strong>$25+</strong></div>
+              <div class="price-row"><span>Special Handling (aggression / fear)</span><strong>$15+</strong></div>
+              <div class="price-row"><span>Specialty Styling (breed clips, mohawks)</span><strong>$15+</strong></div>
+              <div class="price-row"><span>Express Service — no crating, start to finish</span><strong>$15</strong></div>
+              <div class="price-row"><span>Quiet Time — after hours</span><strong>$15</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="tab-panel" id="tab-other">
+          <div class="price-cols">
+            <div class="price-col">
+              <h4>Coat Consultations</h4>
+              <div class="price-row"><span>Back to Basics — assessment + tutorial + brush out + nail trim</span><strong>$25</strong></div>
+              <div class="price-row"><span>Tools for Success — + slicker brush + Greyhound comb</span><strong>$45</strong></div>
+              <div class="price-row"><span>Everything but the Table — full kit + spray + brush out + nail trim</span><strong>$60</strong></div>
+            </div>
+            <div class="price-col">
+              <h4>Other Services</h4>
+              <div class="price-row"><span>Cat Nail Trim (call ahead)</span><strong>$25</strong></div>
+              <p class="price-note">For full-service cat grooming we recommend <a href="https://thecatspjsgrooming.com/" target="_blank" rel="noopener">The Cat's Pajamas</a> — feline-only mobile grooming serving the DMV area.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="services__cta reveal">
+        <button class="btn btn--navy btn--lg" onclick="openModal()">Book an Appointment →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TEAM
+  ══════════════════════════════════════ -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">The people behind the spaw</span>
+        <h2>Meet Our Team</h2>
+        <p class="section-sub">A small community of true dog lovers — many of whom started here as teenagers and never left.</p>
+      </div>
+      <div class="team__grid">
+        <div class="team-card reveal">
+          <div class="team-card__img">
+            <img src="photos/team/carol-founder.png" alt="Carol, Founder and Bather" loading="lazy" width="400" height="400" />
+          </div>
+          <div class="team-card__info">
+            <h3>Carol</h3>
+            <span class="team-card__role">Founder &amp; Bather</span>
+            <p>Started Vienna Pet Spaw in 2008 out of pure passion. Devoted every day since to her beloved clients — two and four-legged alike.</p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal--delay">
+          <div class="team-card__img">
+            <img src="photos/team/kelsey-manager.jpg" alt="Kelsey, Co-Owner and Manager" loading="lazy" width="400" height="400" />
+          </div>
+          <div class="team-card__info">
+            <h3>Kelsey</h3>
+            <span class="team-card__role">Co-Owner &amp; Manager</span>
+            <p>Born and raised in Vienna. Started here at 16 and never left. Volunteers at the Animal Welfare League of Arlington.</p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal--delay-2">
+          <div class="team-card__img">
+            <img src="photos/team/ariel-groomer.jpg" alt="Ariel, Co-Owner and Groomer" loading="lazy" width="400" height="400" />
+          </div>
+          <div class="team-card__info">
+            <h3>Ariel</h3>
+            <span class="team-card__role">Co-Owner &amp; Groomer</span>
+            <p>10+ years in the craft, trained in LA. Specializes in Asian fusion, creative grooming, and hand stripping. Hair dye &amp; mohawks on request.</p>
+          </div>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-card__img">
+            <img src="photos/team/elena-team-lead.jpg" alt="Elena, Grooming Team Lead" loading="lazy" width="400" height="400" />
+          </div>
+          <div class="team-card__info">
+            <h3>Elena</h3>
+            <span class="team-card__role">Grooming Team Lead</span>
+            <p>Started as a bather at 16. Now trains our apprentices. Mastered all breed cuts and hand stripping. Equestrian and therapy riding volunteer.</p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal--delay">
+          <div class="team-card__img">
+            <img src="photos/team/katie-groomer.jpg" alt="Katie, Groomer" loading="lazy" width="400" height="400" />
+          </div>
+          <div class="team-card__info">
+            <h3>Katie</h3>
+            <span class="team-card__role">Groomer</span>
+            <p>10+ years of experience. Specialist in doodles — her most popular clients. Trained at the Virginia School of Pet Grooming.</p>
+          </div>
+        </div>
+        <div class="team-card reveal reveal--delay-2">
+          <div class="team-card__img">
+            <img src="photos/team/camryn-assistant-manager.jpg" alt="Camryn, Assistant Salon Manager" loading="lazy" width="400" height="400" />
+          </div>
+          <div class="team-card__info">
+            <h3>Camryn</h3>
+            <span class="team-card__role">Assistant Salon Manager</span>
+            <p>Came as a bather at 16, promoted to assistant manager after 5 years. Your first point of contact for booking and questions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       TESTIMONIALS
+  ══════════════════════════════════════ -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">What pet parents say</span>
+        <h2>Our clients speak for themselves</h2>
+      </div>
+      <div class="testimonials__grid">
+        <blockquote class="testi-card reveal">
+          <p>"When I picked him up he was so calm. All of the dogs getting groomed seemed calm as well. His haircut looks amazing too!"</p>
+          <footer>
+            <div class="testi-avatar"><img src="photos/gallery/golden-retriever-happy.jpg" alt="Liz's dog" /></div>
+            <div class="testi-author"><strong>Liz</strong><span>Vienna, VA</span></div>
+          </footer>
+        </blockquote>
+        <blockquote class="testi-card reveal reveal--delay">
+          <p>"After her 2nd session with Sarah, she now runs inside to greet Sarah. Never taking my dog anywhere else."</p>
+          <footer>
+            <div class="testi-avatar"><img src="photos/gallery/daisy-cockapoo.jpg" alt="Amy's dog" /></div>
+            <div class="testi-author"><strong>Amy</strong><span>Vienna, VA</span></div>
+          </footer>
+        </blockquote>
+        <blockquote class="testi-card reveal reveal--delay-2">
+          <p>"Family owned which I love. Carol &amp; Kelsey are just fabulous. My goldendoodle Petunia comes out beautiful &amp; fluffy every time. Extremely reasonable prices also. Highest recommendation."</p>
+          <footer>
+            <div class="testi-avatar"><img src="photos/gallery/harper-goldendoodle-spring.jpg" alt="Theresa's goldendoodle Petunia" /></div>
+            <div class="testi-author"><strong>Theresa</strong><span>Vienna, VA</span></div>
+          </footer>
+        </blockquote>
+        <blockquote class="testi-card reveal">
+          <p>"I absolutely trust that VPS staff will take good care of my senior pup as though she were their own and that she will consistently get the very best Westie cut."</p>
+          <footer>
+            <div class="testi-avatar"><img src="photos/gallery/mimkie-maltese.jpg" alt="Daliah's dog" /></div>
+            <div class="testi-author"><strong>Daliah</strong><span>Vienna, VA</span></div>
+          </footer>
+        </blockquote>
+        <blockquote class="testi-card reveal reveal--delay">
+          <p>"I went in for a nail clipping for my dog who is very skittish. They were so nice and got it done so quickly and easily! They acted so loving toward my dog."</p>
+          <footer>
+            <div class="testi-avatar"><img src="photos/gallery/kulani-pomeranian.jpg" alt="Shannon's dog" /></div>
+            <div class="testi-author"><strong>Shannon</strong><span>Vienna, VA</span></div>
+          </footer>
+        </blockquote>
+        <blockquote class="testi-card reveal reveal--delay-2">
+          <p>"We had just adopted Mayo and Bean 2 days prior. The caring, the attention and the love for not only our boys and all dogs was an experience we will cherish eternally."</p>
+          <footer>
+            <div class="testi-avatar"><img src="photos/gallery/bear-maltipoo.jpg" alt="Nathalie's dogs" /></div>
+            <div class="testi-author"><strong>Nathalie</strong><span>Vienna, VA</span></div>
+          </footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       GALLERY
+  ══════════════════════════════════════ -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">Before &amp; after · fresh cuts · happy pups</span>
+        <h2>Gallery</h2>
+      </div>
+      <div class="gallery__grid">
+        <div class="gallery__item reveal"><img src="photos/gallery/harper-goldendoodle-spring.jpg" alt="Goldendoodle Harper after grooming" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item reveal reveal--delay"><img src="photos/gallery/boomer-samoyed.jpg" alt="Samoyed Boomer after grooming" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item gallery__item--tall reveal"><img src="photos/gallery/kulani-pomeranian.jpg" alt="Pomeranian Kulani after grooming" loading="lazy" width="300" height="390" /></div>
+        <div class="gallery__item reveal reveal--delay-2"><img src="photos/gallery/golden-retriever-happy.jpg" alt="Happy golden retriever after grooming" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item reveal"><img src="photos/gallery/harvey-husky.jpg" alt="Husky Harvey after grooming" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item reveal reveal--delay"><img src="photos/gallery/oreo-japanese-chin.jpg" alt="Japanese Chin Oreo at Vienna Pet Spaw" loading="lazy" width="300" height="330" /></div>
+        <div class="gallery__item reveal reveal--delay-2"><img src="photos/gallery/dunkin-golden-retriever.jpg" alt="Golden retriever Dunkin after bath" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item reveal"><img src="photos/gallery/caesar-chow-chow.jpg" alt="Chow Chow Caesar after grooming" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item gallery__item--tall reveal reveal--delay"><img src="photos/gallery/mimkie-maltese.jpg" alt="Maltese Mimkie styled by Ariel" loading="lazy" width="300" height="380" /></div>
+        <div class="gallery__item reveal reveal--delay-2"><img src="photos/gallery/dooku-french-bulldog.jpg" alt="French Bulldog Dooku at Vienna Pet Spaw" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item reveal"><img src="photos/gallery/daisy-cockapoo.jpg" alt="Cockapoo Daisy after her bath" loading="lazy" width="300" height="300" /></div>
+        <div class="gallery__item reveal reveal--delay"><img src="photos/gallery/yuki-samoyed.jpg" alt="Samoyed Yuki ready for bath" loading="lazy" width="300" height="300" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       HOW IT WORKS
+  ══════════════════════════════════════ -->
+  <section class="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="eyebrow">New to Vienna Pet Spaw?</span>
+        <h2>How it works</h2>
+      </div>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step__num">01</div>
+          <h3>Fill Out the New Client Form</h3>
+          <p>Tell us about your dog — breed, size, temperament, vaccinations. The more we know, the better we can serve you both.</p>
+        </div>
+        <div class="step reveal reveal--delay">
+          <div class="step__num">02</div>
+          <h3>Email to Join the Waitlist</h3>
+          <p>Send a note to <a href="mailto:appointments@viennapetspaw.com">appointments@viennapetspaw.com</a>. Both steps required — we'll confirm and share current wait times.</p>
+        </div>
+        <div class="step reveal reveal--delay-2">
+          <div class="step__num">03</div>
+          <h3>First Visit &amp; Welcome</h3>
+          <p>Come in, meet the team, and become part of our community. Most clients book recurring slots and stay for years.</p>
+        </div>
+      </div>
+      <div class="how-it-works__note reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Accepting new clients <strong>now</strong> for Spaw Baths, Nail Trims, and Coat Consultations — no waitlist needed.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FINAL CTA
+  ══════════════════════════════════════ -->
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-section__inner reveal">
+        <div class="cta-section__img">
+          <img src="photos/home/home-hero-2.jpg" alt="Dog being groomed at Vienna Pet Spaw" loading="lazy" width="500" height="400" />
+        </div>
+        <div class="cta-section__text">
+          <h2>Ready to find your dog's forever groomer?</h2>
+          <p>Spots are limited — but worth the wait. Start with a $25 Coat Consultation while you're on the list.</p>
+          <div class="cta-section__btns">
+            <button class="btn btn--mint btn--lg" onclick="openModal('waitlist')">Join the Waitlist</button>
+            <button class="btn btn--outline-light btn--lg" onclick="openModal('consultation')">Book Consultation</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <img src="logo.svg" alt="Vienna Pet Spaw" class="footer__logo-img" width="180" height="72" />
+          <p>Boutique dog grooming in the heart of Vienna, VA. Natural products, certified groomers, and a community that truly cares.</p>
+          <div class="footer__social">
+            <a href="https://www.instagram.com/viennapetspaw/" target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+            </a>
+            <a href="https://www.facebook.com/Vienna-Pet-Spaw-165229770228938/" target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="20" height="20"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer__col">
+          <h4>Contact</h4>
+          <p>101 Church Street NW<br/>Suite A<br/>Vienna, VA 22180</p>
+          <p><a href="mailto:appointments@viennapetspaw.com">appointments@viennapetspaw.com</a><br/><span class="footer__label">For scheduling</span></p>
+          <p><a href="mailto:kelsey@viennapetspaw.com">kelsey@viennapetspaw.com</a><br/><span class="footer__label">General inquiries</span></p>
+        </div>
+        <div class="footer__col">
+          <h4>Hours</h4>
+          <div class="hours-list">
+            <div class="hours-row"><span>Tuesday – Friday</span><strong>9am – 5pm</strong></div>
+            <div class="hours-row"><span>Saturday</span><strong>9am – 4pm</strong></div>
+            <div class="hours-row hours-row--muted"><span>Sunday – Monday</span><strong>By appt only</strong></div>
+          </div>
+          <button class="btn btn--outline-light btn--sm footer__book" onclick="openModal()">Book Now</button>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 Vienna Pet Spaw · Vienna, VA · All rights reserved · We are a cashless salon</p>
+        <p>Visa · Mastercard · Amex · Discover · Apple Pay · Google Pay</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       BOOKING MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" onclick="handleOverlayClick(event)">
+    <div class="modal">
+      <button class="modal__close" onclick="closeModal()" aria-label="Close booking modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <!-- Step 1: Choose service -->
+      <div class="modal__step" id="modal-step-1">
+        <p class="modal__eyebrow">Vienna Pet Spaw</p>
+        <h2 class="modal__title" id="modal-title">What would you like to book?</h2>
+        <div class="modal__service-cards">
+          <button class="service-pick" onclick="selectService('waitlist')">
+            <div class="service-pick__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3>Grooming Waitlist</h3>
+            <p>Full groom + haircut</p>
+            <span class="service-pick__tag">Join waitlist</span>
+          </button>
+          <button class="service-pick" onclick="selectService('bath')">
+            <div class="service-pick__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M4 12h16"/><path d="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v6H4v-6z"/><path d="M9 20v1"/><path d="M15 20v1"/><path d="M6 8V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3"/></svg>
+            </div>
+            <h3>Bath or Nail Trim</h3>
+            <p>No waitlist needed</p>
+            <span class="service-pick__tag service-pick__tag--available">Available now</span>
+          </button>
+          <button class="service-pick" onclick="selectService('consultation')">
+            <div class="service-pick__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="28" height="28"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <h3>Coat Consultation</h3>
+            <p>Learn at-home care</p>
+            <span class="service-pick__tag service-pick__tag--price">from $25</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Step 2: Form -->
+      <div class="modal__step modal__step--hidden" id="modal-step-2">
+        <button class="modal__back" onclick="goBack()" aria-label="Back to service selection">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+          Back
+        </button>
+        <p class="modal__eyebrow" id="form-eyebrow">Vienna Pet Spaw</p>
+        <h2 class="modal__title" id="form-title">Tell us about you &amp; your pup</h2>
+        <form id="booking-form" onsubmit="submitBooking(event)" novalidate>
+          <input type="hidden" id="service-type" name="service" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-name">Your name <span aria-hidden="true">*</span></label>
+              <input type="text" id="f-name" name="name" placeholder="Jane Smith" required autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="f-email">Email <span aria-hidden="true">*</span></label>
+              <input type="email" id="f-email" name="email" placeholder="jane@email.com" required autocomplete="email" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="f-dog">Dog's name <span aria-hidden="true">*</span></label>
+              <input type="text" id="f-dog" name="dog" placeholder="Biscuit" required />
+            </div>
+            <div class="form-group">
+              <label for="f-date">Preferred date / time</label>
+              <input type="text" id="f-date" name="date" placeholder="e.g. Tue–Fri mornings" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="f-notes">Notes about your dog</label>
+            <textarea id="f-notes" name="notes" placeholder="Breed, size, behavior, health conditions, anything we should know…" rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn--navy btn--full" id="submit-btn">Send Request →</button>
+          <p class="form-footer-note">We'll follow up by email within 1 business day to confirm.</p>
+        </form>
+        <div class="booking-success" id="booking-success" aria-live="polite">
+          <div class="booking-success__icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="40" height="40"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <h3>Request received!</h3>
+          <p>We'll be in touch within 1 business day.</p>
+          <p class="booking-success__email">Questions? <a href="mailto:appointments@viennapetspaw.com">appointments@viennapetspaw.com</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
